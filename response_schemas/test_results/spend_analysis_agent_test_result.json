@@ -1,0 +1,154 @@
+{
+  "agent_name": "Spend Analysis Agent",
+  "agent_id": "6979e88ea5d355f8aa48ab30",
+  "test_message": "Purchase Order Report - Q4 2025\n\nPO#, Date, Supplier, Category, Region, Amount\nPO-001, 2025-10-05, Office Depot, Office Supplies, North America, $2,450.00\nPO-002, 2025-10-12, Dell Technologies, IT Hardware, North America, $15,800.00\nPO-003, 2025-10-18, Staples Inc, Office Supplies, North America, $1,200.00\nPO-004, 2025-10-25, HP Enterprise, IT Hardware, Europe, $22,500.00\nPO-005, 2025-11-02, Amazon Business, Office Supplies, Asia Pacific, $3,100.00\nPO-006, 2025-11-08, Lenovo, IT Hardware, Asia Pacific, $18,900.00\nPO-007, 2025-11-15, Sysco, Facilities & Maintenance, North America, $8,750.00\nPO-008, 2025-11-22, Grainger, Facilities & Maintenance, Europe, $6,200.00\nPO-009, 2025-12-01, Microsoft, Software Licenses, North America, $45,000.00\nPO-010, 2025-12-05, Adobe, Software Licenses, Europe, $12,500.00\nPO-011, 2025-12-10, Office Depot, Office Supplies, North America, $1,850.00\nPO-012, 2025-12-15, SAP, Software Licenses, Asia Pacific, $35,000.00\n\nPlease analyze this spend data and provide comprehensive insights including category breakdown, top suppliers, regional distribution, and sourcing recommendations.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-28T10:47:03.282197",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "summary_metrics": {
+        "total_spend": 173250,
+        "unique_suppliers": 11,
+        "unique_categories": 4,
+        "average_transaction_value": 14437.5,
+        "total_transactions": 12
+      },
+      "category_breakdown": [
+        {
+          "category": "Software Licenses",
+          "amount": 92500,
+          "percentage": 53.39,
+          "transaction_count": 3
+        },
+        {
+          "category": "IT Hardware",
+          "amount": 57200,
+          "percentage": 33.02,
+          "transaction_count": 3
+        },
+        {
+          "category": "Office Supplies",
+          "amount": 8600,
+          "percentage": 4.96,
+          "transaction_count": 4
+        },
+        {
+          "category": "Facilities & Maintenance",
+          "amount": 14950,
+          "percentage": 8.63,
+          "transaction_count": 2
+        }
+      ],
+      "supplier_breakdown": [
+        {
+          "supplier": "Microsoft",
+          "amount": 45000,
+          "percentage": 25.97,
+          "transaction_count": 1
+        },
+        {
+          "supplier": "SAP",
+          "amount": 35000,
+          "percentage": 20.21,
+          "transaction_count": 1
+        },
+        {
+          "supplier": "HP Enterprise",
+          "amount": 22500,
+          "percentage": 12.99,
+          "transaction_count": 1
+        },
+        {
+          "supplier": "Lenovo",
+          "amount": 18900,
+          "percentage": 10.91,
+          "transaction_count": 1
+        },
+        {
+          "supplier": "Adobe",
+          "amount": 12500,
+          "percentage": 7.21,
+          "transaction_count": 1
+        },
+        {
+          "supplier": "Sysco",
+          "amount": 8750,
+          "percentage": 5.05,
+          "transaction_count": 1
+        },
+        {
+          "supplier": "Grainger",
+          "amount": 6200,
+          "percentage": 3.58,
+          "transaction_count": 1
+        },
+        {
+          "supplier": "Amazon Business",
+          "amount": 3100,
+          "percentage": 1.79,
+          "transaction_count": 1
+        },
+        {
+          "supplier": "Office Depot",
+          "amount": 4300,
+          "percentage": 2.48,
+          "transaction_count": 2
+        },
+        {
+          "supplier": "Dell Technologies",
+          "amount": 15800,
+          "percentage": 9.12,
+          "transaction_count": 1
+        }
+      ],
+      "region_breakdown": [
+        {
+          "region": "North America",
+          "amount": 78500,
+          "percentage": 45.32,
+          "transaction_count": 6
+        },
+        {
+          "region": "Europe",
+          "amount": 41200,
+          "percentage": 23.78,
+          "transaction_count": 3
+        },
+        {
+          "region": "Asia Pacific",
+          "amount": 53550,
+          "percentage": 30.9,
+          "transaction_count": 3
+        }
+      ],
+      "top_insights": [
+        "Software Licenses is the top spend category, accounting for 53.39% of total spend.",
+        "Microsoft is the largest supplier, responsible for 25.97% of total spend with a single transaction.",
+        "North America is the leading region by spend (45.32%), followed by Asia Pacific (30.9%) and Europe (23.78%).",
+        "Three suppliers (Microsoft, SAP, HP Enterprise) each contributed over $22,500 in spend.",
+        "Office Supplies, though representing more transactions (4), is only 4.96% of total spend."
+      ],
+      "data_quality_notes": [
+        "All records contain complete key fields; no missing values detected.",
+        "Amounts appear to be consistently formatted and converted from dollar values.",
+        "Supplier names are consistent; no duplicate or variant names observed.",
+        "Limited transaction volume (12 transactions) may constrain depth of trend or outlier analysis."
+      ],
+      "recommendations": [
+        "Consider strategic sourcing or negotiation efforts for Software Licenses and IT Hardware since they represent over 86% of total spend.",
+        "Evaluate consolidating suppliers in Office Supplies for potential cost reduction, as spend is spread across several vendors.",
+        "Explore pricing and contract harmonization across regions for IT Hardware and Software Licenses, as these have multi-region spend.",
+        "Review the Facilities & Maintenance category for cost optimization opportunities given the smaller but non-trivial spend.",
+        "Given the high concentration of spend with a few suppliers, review supplier performance and risk for those key vendors."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Spend Analysis Agent",
+      "timestamp": "2025-12-15T12:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"summary_metrics\": {\n      \"total_spend\": 173250,\n      \"unique_suppliers\": 11,\n      \"unique_categories\": 4,\n      \"average_transaction_value\": 14437.5,\n      \"total_transactions\": 12\n    },\n    \"category_breakdown\": [\n      {\n        \"category\": \"Software Licenses\",\n        \"amount\": 92500,\n        \"percentage\": 53.39,\n        \"transaction_count\": 3\n      },\n      {\n        \"category\": \"IT Hardware\",\n        \"amount\": 57200,\n        \"percentage\": 33.02,\n        \"transaction_count\": 3\n      },\n      {\n        \"category\": \"Office Supplies\",\n        \"amount\": 8600,\n        \"percentage\": 4.96,\n        \"transaction_count\": 4\n      },\n      {\n        \"category\": \"Facilities & Maintenance\",\n        \"amount\": 14950,\n        \"percentage\": 8.63,\n        \"transaction_count\": 2\n      }\n    ],\n    \"supplier_breakdown\": [\n      {\n        \"supplier\": \"Microsoft\",\n        \"amount\": 45000,\n        \"percentage\": 25.97,\n        \"transaction_count\": 1\n      },\n      {\n        \"supplier\": \"SAP\",\n        \"amount\": 35000,\n        \"percentage\": 20.21,\n        \"transaction_count\": 1\n      },\n      {\n        \"supplier\": \"HP Enterprise\",\n        \"amount\": 22500,\n        \"percentage\": 12.99,\n        \"transaction_count\": 1\n      },\n      {\n        \"supplier\": \"Lenovo\",\n        \"amount\": 18900,\n        \"percentage\": 10.91,\n        \"transaction_count\": 1\n      },\n      {\n        \"supplier\": \"Adobe\",\n        \"amount\": 12500,\n        \"percentage\": 7.21,\n        \"transaction_count\": 1\n      },\n      {\n        \"supplier\": \"Sysco\",\n        \"amount\": 8750,\n        \"percentage\": 5.05,\n        \"transaction_count\": 1\n      },\n      {\n        \"supplier\": \"Grainger\",\n        \"amount\": 6200,\n        \"percentage\": 3.58,\n        \"transaction_count\": 1\n      },\n      {\n        \"supplier\": \"Amazon Business\",\n        \"amount\": 3100,\n        \"percentage\": 1.79,\n        \"transaction_count\": 1\n      },\n      {\n        \"supplier\": \"Office Depot\",\n        \"amount\": 4300,\n        \"percentage\": 2.48,\n        \"transaction_count\": 2\n      },\n      {\n        \"supplier\": \"Dell Technologies\",\n        \"amount\": 15800,\n        \"percentage\": 9.12,\n        \"transaction_count\": 1\n      }\n    ],\n    \"region_breakdown\": [\n      {\n        \"region\": \"North America\",\n        \"amount\": 78500,\n        \"percentage\": 45.32,\n        \"transaction_count\": 6\n      },\n      {\n        \"region\": \"Europe\",\n        \"amount\": 41200,\n        \"percentage\": 23.78,\n        \"transaction_count\": 3\n      },\n      {\n        \"region\": \"Asia Pacific\",\n        \"amount\": 53550,\n        \"percentage\": 30.9,\n        \"transaction_count\": 3\n      }\n    ],\n    \"top_insights\": [\n      \"Software Licenses is the top spend category, accounting for 53.39% of total spend.\",\n      \"Microsoft is the largest supplier, responsible for 25.97% of total spend with a single transaction.\",\n      \"North America is the leading region by spend (45.32%), followed by Asia Pacific (30.9%) and Europe (23.78%).\",\n      \"Three suppliers (Microsoft, SAP, HP Enterprise) each contributed over $22,500 in spend.\",\n      \"Office Supplies, though representing more transactions (4), is only 4.96% of total spend.\"\n    ],\n    \"data_quality_notes\": [\n      \"All records contain complete key fields; no missing values detected.\",\n      \"Amounts appear to be consistently formatted and converted from dollar values.\",\n      \"Supplier names are consistent; no duplicate or variant names observed.\",\n      \"Limited transaction volume (12 transactions) may constrain depth of trend or outlier analysis.\"\n    ],\n    \"recommendations\": [\n      \"Consider strategic sourcing or negotiation efforts for Software Licenses and IT Hardware since they represent over 86% of total spend.\",\n      \"Evaluate consolidating suppliers in Office Supplies for potential cost reduction, as spend is spread across several vendors.\",\n      \"Explore pricing and contract harmonization across regions for IT Hardware and Software Licenses, as these have multi-region spend.\",\n      \"Review the Facilities & Maintenance category for cost optimization opportunities given the smaller but non-trivial spend.\",\n      \"Given the high concentration of spend with a few suppliers, review supplier performance and risk for those key vendors.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Spend Analysis Agent\",\n    \"timestamp\": \"2025-12-15T12:00:00Z\"\n  }\n}"
+}

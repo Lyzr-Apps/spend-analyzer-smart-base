@@ -1,0 +1,52 @@
+{
+  "agent_name": "Spend Analysis Agent",
+  "agent_id": "6979e88ea5d355f8aa48ab30",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes Purchase Order data to extract comprehensive spending patterns including summary metrics (total spend, supplier count, category count, average transaction value), detailed breakdowns by category/supplier/region with amounts and percentages, actionable insights, data quality assessment, and strategic sourcing recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "error_message": "string",
+      "suggestions": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "error_message": "No data file was uploaded or included in your request. Please upload an Excel (.xlsx, .xls) or CSV file containing purchase order data for analysis.",
+      "suggestions": [
+        "Attach your PO data as an Excel or CSV file and resubmit.",
+        "Ensure your file includes key fields such as PO Number, Supplier, Category, Amount, Date, and Region.",
+        "Contact support if you are experiencing issues with uploading files."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Spend Analysis Agent",
+      "timestamp": "2024-06-09T15:25:03Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-28T10:47:13.838341",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "error_message": "No data file was uploaded or included in your request. Please upload an Excel (.xlsx, .xls) or CSV file containing purchase order data for analysis.",
+      "suggestions": [
+        "Attach your PO data as an Excel or CSV file and resubmit.",
+        "Ensure your file includes key fields such as PO Number, Supplier, Category, Amount, Date, and Region.",
+        "Contact support if you are experiencing issues with uploading files."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Spend Analysis Agent",
+      "timestamp": "2024-06-09T15:25:03Z"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "workflow": {
+    "name": "Strategic Spend Analyzer",
+    "description": "Analyzes Purchase Order data to extract spending patterns and generate procurement insights",
+    "type": "single_agent",
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "Input",
+        "label": "Upload PO Data",
+        "nodeCategory": "input",
+        "position": { "x": 100, "y": 200 },
+        "data": {
+          "description": "User uploads Purchase Order Excel/CSV file",
+          "input_type": "file_upload",
+          "accepted_formats": ["xlsx", "xls", "csv"]
+        }
+      },
+      {
+        "id": "spend_analysis_agent",
+        "type": "Agent",
+        "label": "Spend Analysis Agent",
+        "nodeCategory": "agent",
+        "position": { "x": 400, "y": 200 },
+        "data": {
+          "agent_id": "6979e88ea5d355f8aa48ab30",
+          "agent_name": "Spend Analysis Agent",
+          "description": "Analyzes PO data to extract spending patterns by category, supplier, and region",
+          "provider": "OpenAI",
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 1,
+          "response_schema": "response_schemas/spend_analysis_agent_response.json"
+        }
+      },
+      {
+        "id": "dashboard_output",
+        "type": "Output",
+        "label": "Spend Dashboard",
+        "nodeCategory": "end",
+        "position": { "x": 700, "y": 200 },
+        "data": {
+          "description": "Displays spend analysis results with visualizations",
+          "output_type": "dashboard",
+          "components": ["summary_cards", "category_chart", "supplier_table", "region_map"]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "user_input",
+        "target": "spend_analysis_agent",
+        "type": "default",
+        "animated": true
+      },
+      {
+        "id": "e2",
+        "source": "spend_analysis_agent",
+        "target": "dashboard_output",
+        "type": "default",
+        "animated": true
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6979e88ea5d355f8aa48ab30",
+      "name": "Spend Analysis Agent",
+      "type": "Single",
+      "role": "Strategic Procurement Data Analyst",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "capabilities": [
+        "Spend pattern analysis by category, supplier, and region",
+        "Summary metrics generation",
+        "Dashboard data formatting",
+        "Natural language query support",
+        "Sourcing event brief assistance"
+      ],
+      "response_schema_file": "response_schemas/spend_analysis_agent_response.json"
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-01-28T00:00:00Z",
+    "version": "1.0",
+    "total_agents": 1,
+    "workflow_pattern": "single_agent"
+  }
+}
